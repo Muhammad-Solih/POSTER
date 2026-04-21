@@ -1,0 +1,3627 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>VisionCraft Studio - Professional Poster Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=Playfair+Display:wght@400;700;900&family=Cinzel:wght@400;700;900&family=Montserrat:wght@400;600;700;800&family=Righteous&family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Raleway:wght@400;700;900&family=Poppins:wght@400;600;700;800;900&family=Russo+One&family=Audiowide&family=Black+Ops+One&family=Press+Start+2P&family=Permanent+Marker&family=Pacifico&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Sacramento&family=Lobster&family=Satisfy&family=Shadows+Into+Light&family=Caveat:wght@400;700&family=Syncopate:wght@400;700&family=Lexend:wght@400;700;900&family=Space+Grotesk:wght@400;700&family=Syne:wght@400;800&family=Outfit:wght@400;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0a0f 0%,
+          #1a1a2e 50%,
+          #0f1419 100%
+        );
+        color: white;
+        font-size: 14px;
+        overflow-x: hidden;
+        min-height: 100vh;
+        padding: 15px;
+      }
+
+      .app-header {
+        text-align: center;
+        margin-bottom: 25px;
+        padding: 25px;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1) 0%,
+          rgba(118, 75, 162, 0.1) 100%
+        );
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .app-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(102, 126, 234, 0.15) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .app-header h1 {
+        font-size: 36px;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .app-header p {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.7);
+        position: relative;
+        z-index: 1;
+      }
+
+      .container {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        max-width: 1900px;
+        margin: 0 auto;
+      }
+
+      .controls {
+        width: 420px;
+        background: rgba(30, 30, 40, 0.9);
+        padding: 20px;
+        border-radius: 16px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        max-height: calc(100vh - 150px);
+        overflow-y: auto;
+      }
+
+      .controls::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .controls::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 5px;
+      }
+
+      .controls::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 5px;
+      }
+
+      .canvas-container {
+        flex: 1;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 25px;
+        min-height: 650px;
+        position: relative;
+      }
+
+      .canvas-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(102, 126, 234, 0.1) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+        position: relative;
+        z-index: 1;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .tab {
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .tab:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .tab.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: transparent;
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-title {
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .control-group {
+        margin-bottom: 20px;
+      }
+
+      .control-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .control-group input,
+      .control-group textarea,
+      .control-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .control-group input:focus,
+      .control-group textarea:focus,
+      .control-group select:focus {
+        outline: none;
+        border-color: #667eea;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .control-group textarea {
+        height: 110px;
+        resize: vertical;
+        font-family: "Inter", sans-serif;
+      }
+
+      .theme-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .theme-card {
+        padding: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03) 0%,
+          rgba(255, 255, 255, 0.01) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .theme-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .theme-card:hover::before {
+        left: 100%;
+      }
+
+      .theme-card:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .theme-card.active {
+        border-color: #667eea;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.25) 0%,
+          rgba(118, 75, 162, 0.25) 100%
+        );
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .theme-card-name {
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 6px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .theme-card-desc {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.6);
+        position: relative;
+        z-index: 1;
+      }
+
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 14px 22px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.5s ease,
+          height 0.5s ease;
+      }
+
+      button:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .color-picker-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .color-picker-wrapper input[type="color"] {
+        width: 55px;
+        height: 45px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        cursor: pointer;
+        background: transparent;
+      }
+
+      .color-picker-wrapper input[type="text"] {
+        flex: 1;
+      }
+
+      .range-control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .range-control input[type="range"] {
+        flex: 1;
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        outline: none;
+        cursor: pointer;
+      }
+
+      .range-control input[type="range"]::-webkit-slider-thumb {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.5);
+      }
+
+      .range-control span {
+        min-width: 50px;
+        text-align: right;
+        font-size: 13px;
+        font-weight: 700;
+        color: #667eea;
+      }
+
+      .image-preview {
+        margin-top: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .image-preview img {
+        max-width: 100%;
+        max-height: 140px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .remove-btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 8px 14px;
+        font-size: 11px;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #667eea;
+      }
+
+      .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .font-preview {
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+        margin-top: 5px;
+        text-align: center;
+        font-size: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 1200px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .controls {
+          width: 100%;
+          max-width: 700px;
+          margin: 0 auto 20px;
+          max-height: none;
+        }
+
+        .canvas-container {
+          width: 100%;
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        .app-header h1 {
+          font-size: 26px;
+        }
+
+        .controls {
+          padding: 15px;
+        }
+
+        .theme-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .button-group {
+          grid-template-columns: 1fr;
+        }
+
+        canvas {
+          width: 100% !important;
+          height: auto !important;
+        }
+
+        .tabs {
+          gap: 4px;
+        }
+
+        .tab {
+          padding: 8px 10px;
+          font-size: 10px;
+        }
+      }
+
+      .info-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        background: rgba(102, 126, 234, 0.25);
+        border-radius: 6px;
+        font-size: 11px;
+        margin-left: 8px;
+        color: #667eea;
+        font-weight: 700;
+      }
+
+      .preset-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .preset-btn {
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        color: white;
+        text-align: center;
+      }
+
+      .preset-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        font-family: "Inter", sans-serif;
+        margin-top: 5px;
+      }
+
+      /* Fix for white text option visibility */
+      select option {
+        background-color: #1e1e28;
+        color: #fff;
+      }
+
+      input[type="color"] {
+        -webkit-appearance: none;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: none;
+        cursor: pointer;
+      }
+
+      .gradient-preset {
+        height: 40px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .gradient-preset:hover {
+        transform: scale(1.05);
+        border-color: #667eea;
+      }
+
+      .gradient-presets {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-header">
+      <h1>ANI DEMONIC</h1>
+      <p>AniDemonic · Premium Anime Experience · Full System · Modern Design</p>
+    </div>
+
+    <div class="container">
+      <div class="controls">
+        <div class="tabs">
+          <div class="tab active" data-tab="themes">🎭 Themes</div>
+          <div class="tab" data-tab="content">📝 Content</div>
+          <div class="tab" data-tab="typography">🔤 Typography</div>
+          <div class="tab" data-tab="colors">🎨 Colors</div>
+          <div class="tab" data-tab="layout">📐 Layout</div>
+          <div class="tab" data-tab="advanced">⚡ Advanced</div>
+          <div class="tab" data-tab="export">💾 Export</div>
+        </div>
+
+        <!-- THEMES TAB -->
+        <div class="tab-content active" data-content="themes">
+          <div class="section-title">Professional Themes</div>
+          <div class="theme-grid">
+            <div class="theme-card active" data-theme="default">
+              <div class="theme-card-name">🌟 Default</div>
+              <div class="theme-card-desc">Gradient blur overlay</div>
+            </div>
+            <div class="theme-card" data-theme="ios26">
+              <div class="theme-card-name">💧 iOS 26 Liquid Glass</div>
+              <div class="theme-card-desc">Frosted translucent blur</div>
+            </div>
+            <div class="theme-card" data-theme="windows7">
+              <div class="theme-card-name">🪟 Windows 7 Aero</div>
+              <div class="theme-card-desc">Glossy glass with glow</div>
+            </div>
+            <div class="theme-card" data-theme="minimalist">
+              <div class="theme-card-name">⚪ Minimalist</div>
+              <div class="theme-card-desc">Clean & simple</div>
+            </div>
+            <div class="theme-card" data-theme="darkfantasy">
+              <div class="theme-card-name">🦇 Dark Fantasy</div>
+              <div class="theme-card-desc">Gothic mysterious</div>
+            </div>
+            <div class="theme-card" data-theme="romantic">
+              <div class="theme-card-name">💕 Romantic</div>
+              <div class="theme-card-desc">Soft & dreamy</div>
+            </div>
+            <div class="theme-card" data-theme="cyberpunk">
+              <div class="theme-card-name">🤖 Cyberpunk</div>
+              <div class="theme-card-desc">Neon futuristic</div>
+            </div>
+            <div class="theme-card" data-theme="retro">
+              <div class="theme-card-name">📼 Retro 80s</div>
+              <div class="theme-card-desc">Vintage vibes</div>
+            </div>
+            <div class="theme-card" data-theme="holographic">
+              <div class="theme-card-name">🌈 Holographic</div>
+              <div class="theme-card-desc">Rainbow chrome</div>
+            </div>
+            <div class="theme-card" data-theme="matrix">
+              <div class="theme-card-name">💻 Matrix</div>
+              <div class="theme-card-desc">Digital green code</div>
+            </div>
+            <div class="theme-card" data-theme="sunset">
+              <div class="theme-card-name">🌅 Sunset</div>
+              <div class="theme-card-desc">Warm orange glow</div>
+            </div>
+            <div class="theme-card" data-theme="ocean">
+              <div class="theme-card-name">🌊 Ocean</div>
+              <div class="theme-card-desc">Deep blue waves</div>
+            </div>
+            <div class="theme-card" data-theme="forest">
+              <div class="theme-card-name">🌲 Forest</div>
+              <div class="theme-card-desc">Natural green</div>
+            </div>
+            <div class="theme-card" data-theme="cosmic">
+              <div class="theme-card-name">🌌 Cosmic</div>
+              <div class="theme-card-desc">Space galaxy</div>
+            </div>
+            <div class="theme-card" data-theme="fire">
+              <div class="theme-card-name">🔥 Fire</div>
+              <div class="theme-card-desc">Hot flames</div>
+            </div>
+            <div class="theme-card" data-theme="ice">
+              <div class="theme-card-name">❄️ Ice</div>
+              <div class="theme-card-desc">Cold frost</div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Background Image</label>
+            <input type="file" id="backgroundFile" accept="image/*" />
+            <div id="imagePreview" class="image-preview" style="display: none">
+              <img id="previewImg" />
+              <button class="remove-btn" onclick="removeBackgroundImage()">
+                <span>Remove Image</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT TAB -->
+        <div class="tab-content" data-content="content">
+          <div class="control-group">
+            <label>Title</label>
+            <input type="text" id="title" value="ZULMAT FARZANDI" />
+          </div>
+
+          <div class="control-group">
+            <label>Description</label>
+            <textarea id="description">
+Zulmat Farzandi - bu qorong'ulik va yovuzlik kuchlariga qarshi kurash haqida hikoya qiluvchi fantastik anime. Unda bosh qahramon zulmat ichidan kelgan iblisga qarashib, insoniyatni qutqarishga urinadi.</textarea
+            >
+          </div>
+
+          <div class="control-group">
+            <label>Button Text</label>
+            <input type="text" id="buttonText" value="TOMOSHA QILISH" />
+          </div>
+
+          <div class="control-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="tags" value="ANIDEMONIC, DRAMA, JANGARI" />
+          </div>
+        </div>
+
+        <!-- TYPOGRAPHY TAB -->
+        <div class="tab-content" data-content="typography">
+          <div class="section-title">Title Settings</div>
+
+          <div class="control-group">
+            <label>Title Font Family</label>
+            <select id="titleFont">
+              <optgroup label="Ultra Modern & Bold">
+                <option value="Syncopate">Syncopate (Extreme)</option>
+                <option value="Syne">Syne (Artistic)</option>
+                <option value="Lexend">Lexend (Super Clear)</option>
+                <option value="Space Grotesk">Space Grotesk (Tech)</option>
+                <option value="Outfit">Outfit (iOS Style)</option>
+              </optgroup>
+              <optgroup label="Standard Professionals">
+                <option value="Inter" selected>Inter</option>
+                <option value="Montserrat">Montserrat</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Raleway">Raleway</option>
+                <option value="Oswald">Oswald</option>
+              </optgroup>
+              <optgroup label="Display & Cinematic">
+                <option value="Bebas Neue">Bebas Neue</option>
+                <option value="Orbitron">Orbitron</option>
+                <option value="Righteous">Righteous</option>
+                <option value="Russo One">Russo One</option>
+                <option value="Audiowide">Audiowide</option>
+                <option value="Cinzel">Cinzel</option>
+                <option value="Playfair Display">Playfair Display</option>
+              </optgroup>
+            </select>
+            <div
+              class="font-preview"
+              id="titleFontPreview"
+              style="font-family: Inter"
+            >
+              ZULMAT FARZANDI
+            </div>
+          </div>
+
+          <div
+            class="control-group"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 20px;
+              padding: 10px;
+              background: rgba(255, 255, 255, 0.05);
+              border-radius: 8px;
+            "
+          >
+            <input
+              type="checkbox"
+              id="autoFontScale"
+              checked
+              onchange="renderPoster()"
+              style="width: 20px; height: 20px"
+            />
+            <label
+              for="autoFontScale"
+              style="margin: 0; font-weight: bold; color: #4facfe"
+              >Auto Font Scaling (v8.0 Ultimate)</label
+            >
+          </div>
+
+          <div class="control-group">
+            <label>Title Font Size</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleSize"
+                min="30"
+                max="150"
+                value="78"
+              />
+              <span id="titleSizeValue">78px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Title Font Weight</label>
+            <select id="titleWeight">
+              <option value="400">Regular (400)</option>
+              <option value="500">Medium (500)</option>
+              <option value="600">Semi-Bold (600)</option>
+              <option value="700" selected>Bold (700)</option>
+              <option value="800">Extra-Bold (800)</option>
+              <option value="900">Black (900)</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="titleSmallCaps" />
+            <label for="titleSmallCaps">Small Caps</label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="titleItalic" />
+            <label for="titleItalic">Italic</label>
+          </div>
+
+          <div class="control-group">
+            <label>Title Letter Spacing</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleLetterSpacing"
+                min="-5"
+                max="20"
+                value="0"
+                step="0.5"
+              />
+              <span id="titleLetterSpacingValue">0px</span>
+            </div>
+          </div>
+
+          <div class="section-title">Description Settings</div>
+
+          <div class="control-group">
+            <label>Description Font Family</label>
+            <select id="descFont">
+              <option value="Inter">Inter - Modern Sans</option>
+              <option value="Poppins">Poppins - Friendly</option>
+              <option value="Montserrat">Montserrat - Elegant</option>
+              <option value="Raleway">Raleway - Sophisticated</option>
+              <option value="Oswald">Oswald - Condensed</option>
+              <option value="Roboto">Roboto - Neutral</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Description Font Size</label>
+            <div class="range-control">
+              <input type="range" id="descSize" min="14" max="48" value="28" />
+              <span id="descSizeValue">28px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Description Font Weight</label>
+            <select id="descWeight">
+              <option value="400">Regular (400)</option>
+              <option value="500" selected>Medium (500)</option>
+              <option value="600">Semi-Bold (600)</option>
+              <option value="700">Bold (700)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Description Line Spacing (v8.0)</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="lineSpacing"
+                min="1.0"
+                max="2.5"
+                step="0.1"
+                value="1.5"
+                onchange="renderPoster()"
+              />
+              <span id="lineSpacingValue">1.5</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Line Height</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="lineHeight"
+                min="1"
+                max="2.5"
+                value="1.72"
+                step="0.1"
+              />
+              <span id="lineHeightValue">1.72</span>
+            </div>
+          </div>
+
+          <div class="section-title">Tags Settings</div>
+
+          <div class="control-group">
+            <label>Tags Font Size</label>
+            <div class="range-control">
+              <input type="range" id="tagsSize" min="16" max="40" value="24" />
+              <span id="tagsSizeValue">24px</span>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="tagsSmallCaps" />
+            <label for="tagsSmallCaps">Tags Small Caps</label>
+          </div>
+        </div>
+
+        <!-- COLORS TAB -->
+        <div class="tab-content" data-content="colors">
+          <div class="section-title">Text Colors</div>
+
+          <div class="control-group">
+            <label>Title Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="titleColor" value="#FFFEFA" />
+              <input type="text" id="titleColorText" value="#FFFEFA" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Description Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="descColor" value="#FFFEFA" />
+              <input type="text" id="descColorText" value="#FFFEFA" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Tags Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="tagsColor" value="#FFFFFF" />
+              <input type="text" id="tagsColorText" value="#FFFFFF" />
+            </div>
+          </div>
+
+          <div class="section-title">Button Gradient</div>
+
+          <div class="control-group">
+            <label>Button Gradient Presets</label>
+            <div class="gradient-presets">
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #0f67b3 0%, #b32d2e 100%);
+                "
+                onclick="setButtonGradient('#0F67B3', '#B32D2E')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                "
+                onclick="setButtonGradient('#667eea', '#764ba2')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+                "
+                onclick="setButtonGradient('#f093fb', '#f5576c')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+                "
+                onclick="setButtonGradient('#4facfe', '#00f2fe')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+                "
+                onclick="setButtonGradient('#43e97b', '#38f9d7')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+                "
+                onclick="setButtonGradient('#fa709a', '#fee140')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #30cfd0 0%, #330867 100%);
+                "
+                onclick="setButtonGradient('#30cfd0', '#330867')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+                "
+                onclick="setButtonGradient('#a8edea', '#fed6e3')"
+              ></div>
+              <div
+                class="gradient-preset"
+                style="
+                  background: linear-gradient(90deg, #ff9a56 0%, #ff6a88 100%);
+                "
+                onclick="setButtonGradient('#ff9a56', '#ff6a88')"
+              ></div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Button Start Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="buttonColor1" value="#0F67B3" />
+              <input type="text" id="buttonColor1Text" value="#0F67B3" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Button End Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="buttonColor2" value="#B32D2E" />
+              <input type="text" id="buttonColor2Text" value="#B32D2E" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Button Text Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="buttonTextColor" value="#FFFEFA" />
+              <input type="text" id="buttonTextColorText" value="#FFFEFA" />
+            </div>
+          </div>
+
+          <div class="section-title">Background Colors</div>
+
+          <div class="control-group">
+            <label>Gradient Primary</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="gradientPrimary" value="#495F4A" />
+              <input type="text" id="gradientPrimaryText" value="#495F4A" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Gradient Secondary</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="gradientSecondary" value="#010101" />
+              <input type="text" id="gradientSecondaryText" value="#010101" />
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYOUT TAB -->
+        <div class="tab-content" data-content="layout">
+          <div class="section-title">Overlay Settings</div>
+
+          <div class="control-group">
+            <label>Overlay Opacity</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="overlayOpacity"
+                min="0"
+                max="100"
+                value="40"
+              />
+              <span id="overlayOpacityValue">40%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Border Radius</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="borderRadius"
+                min="0"
+                max="80"
+                value="32"
+              />
+              <span id="borderRadiusValue">32px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Blur Intensity</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="blurIntensity"
+                min="0"
+                max="100"
+                value="60"
+              />
+              <span id="blurIntensityValue">60</span>
+            </div>
+          </div>
+
+          <div class="section-title">Button Settings</div>
+
+          <div class="control-group">
+            <label>Button Padding</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="buttonPadding"
+                min="10"
+                max="60"
+                value="19"
+              />
+              <span id="buttonPaddingValue">19px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Button Border Radius</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="buttonBorderRadius"
+                min="0"
+                max="999"
+                value="999"
+              />
+              <span id="buttonBorderRadiusValue">999px</span>
+            </div>
+          </div>
+
+          <div class="section-title">Spacing</div>
+
+          <div class="control-group">
+            <label>Tags Gap</label>
+            <div class="range-control">
+              <input type="range" id="tagsGap" min="20" max="200" value="110" />
+              <span id="tagsGapValue">110px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADVANCED TAB -->
+        <div class="tab-content" data-content="advanced">
+          <div class="section-title">Text Effects</div>
+
+          <div class="control-group">
+            <label>Title Text Shadow</label>
+            <div class="checkbox-group">
+              <input type="checkbox" id="titleShadowEnable" />
+              <label for="titleShadowEnable">Enable Shadow</label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Shadow X Offset</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleShadowX"
+                min="-20"
+                max="20"
+                value="2"
+              />
+              <span id="titleShadowXValue">2px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Shadow Y Offset</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleShadowY"
+                min="-20"
+                max="20"
+                value="2"
+              />
+              <span id="titleShadowYValue">2px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Shadow Blur</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleShadowBlur"
+                min="0"
+                max="50"
+                value="10"
+              />
+              <span id="titleShadowBlurValue">10px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Shadow Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="titleShadowColor" value="#000000" />
+              <input type="text" id="titleShadowColorText" value="#000000" />
+            </div>
+          </div>
+
+          <div class="section-title">Background Image Editing</div>
+
+          <div class="control-group">
+            <label>Background Zoom</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="imageZoom"
+                min="50"
+                max="300"
+                value="100"
+              />
+              <span id="imageZoomValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Background Fit Mode (v7.0)</label>
+            <select
+              id="backgroundFit"
+              onchange="renderPoster()"
+              style="
+                width: 100%;
+                padding: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: white;
+                border-radius: 4px;
+              "
+            >
+              <option value="cover">Cover (Fill Canvas)</option>
+              <option value="contain">Contain (Full Image)</option>
+              <option value="stretch">Stretch to Fit</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Image Brightness</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="imageBrightness"
+                min="0"
+                max="200"
+                value="100"
+              />
+              <span id="imageBrightnessValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Image Contrast</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="imageContrast"
+                min="0"
+                max="200"
+                value="100"
+              />
+              <span id="imageContrastValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Image Saturation</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="imageSaturation"
+                min="0"
+                max="200"
+                value="100"
+              />
+              <span id="imageSaturationValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Image Blur</label>
+            <div class="range-control">
+              <input type="range" id="imageBlur" min="0" max="20" value="0" />
+              <span id="imageBlurValue">0px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Image Sharpness (v8.0)</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="imageSharpness"
+                min="0"
+                max="100"
+                value="0"
+                onchange="renderPoster()"
+              />
+              <span id="imageSharpnessValue">0%</span>
+            </div>
+          </div>
+
+          <div class="section-title">Hero Mode (v9.0 Finale)</div>
+          <div
+            class="control-group"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              padding: 10px;
+              background: rgba(79, 172, 254, 0.1);
+              border-radius: 8px;
+              border: 1px solid rgba(79, 172, 254, 0.3);
+            "
+          >
+            <input
+              type="checkbox"
+              id="fullPosterMode"
+              onchange="renderPoster()"
+              style="width: 22px; height: 22px"
+            />
+            <label
+              for="fullPosterMode"
+              style="margin: 0; color: #4facfe; font-size: 13px"
+              >🌟 Full Poster Image Mode</label
+            >
+          </div>
+
+          <div class="control-group">
+            <label>HDR Intensity (v9.0)</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="hdrIntensity"
+                min="0"
+                max="100"
+                value="50"
+                onchange="renderPoster()"
+              />
+              <span id="hdrIntensityValue">50%</span>
+            </div>
+          </div>
+
+          <div class="section-title">Aurora Effects (v6.0)</div>
+          <div class="control-group">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 10px;
+              "
+            >
+              <input
+                type="checkbox"
+                id="auroraEnable"
+                style="width: 20px; height: 20px"
+              />
+              <label for="auroraEnable" style="margin: 0"
+                >Enable Alive Aurora</label
+              >
+            </div>
+
+            <label>Aurora Speed</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="auroraSpeed"
+                min="0"
+                max="50"
+                value="10"
+              />
+              <span id="auroraSpeedValue">1.0x</span>
+            </div>
+
+            <label>Aurora Intensity</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="auroraIntensity"
+                min="0"
+                max="100"
+                value="50"
+              />
+              <span id="auroraIntensityValue">50%</span>
+            </div>
+          </div>
+
+          <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 20px 0" />
+
+          <!-- LOGO SETTINGS -->
+          <div class="section-title">Logo Settings</div>
+          <div class="control-group">
+            <label>Upload Logo</label>
+            <input type="file" id="logoFile" accept="image/*" />
+            <div
+              id="logoPreviewWrapper"
+              style="
+                display: none;
+                margin-top: 10px;
+                padding: 10px;
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 8px;
+              "
+            >
+              <img
+                id="logoPreviewImg"
+                style="max-height: 50px; display: block; margin-bottom: 10px"
+              />
+              <button
+                onclick="removeLogo()"
+                class="preset-btn"
+                style="
+                  background: #ff4d4d;
+                  color: white;
+                  border: none;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  cursor: pointer;
+                "
+              >
+                Remove Logo
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Scale</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="logoScale"
+                min="10"
+                max="200"
+                value="100"
+              />
+              <span id="logoScaleValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Opacity</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="logoOpacity"
+                min="0"
+                max="100"
+                value="100"
+              />
+              <span id="logoOpacityValue">100%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Position X</label>
+            <div class="range-control">
+              <input type="range" id="logoX" min="0" max="1920" value="1500" />
+              <span id="logoXValue">1500px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Position Y</label>
+            <div class="range-control">
+              <input type="range" id="logoY" min="0" max="1080" value="100" />
+              <span id="logoYValue">100px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Border Radius (v7.0)</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="logoBorderRadius"
+                min="0"
+                max="100"
+                value="0"
+              />
+              <span id="logoBorderRadiusValue">0px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Logo Rotation (v7.0)</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="logoRotation"
+                min="-180"
+                max="180"
+                value="0"
+              />
+              <span id="logoRotationValue">0°</span>
+            </div>
+          </div>
+
+          <div
+            class="control-group"
+            style="display: flex; align-items: center; gap: 10px"
+          >
+            <input
+              type="checkbox"
+              id="logoShadow"
+              style="width: 18px; height: 18px"
+            />
+            <label for="logoShadow" style="margin: 0">Logo Drop Shadow</label>
+          </div>
+
+          <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 20px 0" />
+
+          <!-- POSITIONING SETTINGS -->
+          <div class="section-title">Element Positioning</div>
+          <div class="control-group">
+            <label>Title Y Offset</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="titleYOffset"
+                min="-500"
+                max="500"
+                value="0"
+              />
+              <span id="titleYOffsetValue">0px</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Description Y Offset</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="descYOffset"
+                min="-500"
+                max="500"
+                value="0"
+              />
+              <span id="descYOffsetValue">0px</span>
+            </div>
+          </div>
+
+          <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 20px 0" />
+
+          <div class="section-title">Glass Effects (iOS 26 Style)</div>
+
+          <div class="control-group">
+            <label
+              >Liquid Glass Intensity
+              <span class="info-badge">Premium</span></label
+            >
+            <div class="range-control">
+              <input
+                type="range"
+                id="liquidGlassIntensity"
+                min="0"
+                max="100"
+                value="0"
+              />
+              <span id="liquidGlassIntensityValue">0%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Frosted Effect</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="frostedEffect"
+                min="0"
+                max="100"
+                value="0"
+              />
+              <span id="frostedEffectValue">0%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Refraction Strength</label>
+            <div class="range-control">
+              <input
+                type="range"
+                id="refractionStrength"
+                min="0"
+                max="100"
+                value="0"
+              />
+              <span id="refractionStrengthValue">0%</span>
+            </div>
+          </div>
+        </div>
+        <!-- EXPORT TAB -->
+        <div class="tab-content" data-content="export">
+          <div class="section-title">Export Options</div>
+
+          <div class="control-group">
+            <label>Export Quality <span class="info-badge">High</span></label>
+            <select id="exportQuality">
+              <option value="1">Standard (1920x1080)</option>
+              <option value="2">High Quality (3840x2160)</option>
+              <option value="3">Ultra HD (5760x3240)</option>
+              <option value="0.5">Web Optimized (960x540)</option>
+            </select>
+          </div>
+
+          <button onclick="exportToPNG()"><span>📥 Download PNG</span></button>
+          <button onclick="exportToJPG()"><span>🖼️ Download JPG</span></button>
+
+          <div class="section-title" style="margin-top: 20px">
+            Quick Actions
+          </div>
+          <div class="button-group">
+            <button
+              onclick="randomizeColors()"
+              style="
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+              "
+            >
+              <span>🎲 Random</span>
+            </button>
+            <button
+              onclick="copyToClipboard()"
+              style="
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+              "
+            >
+              <span>📋 Copy</span>
+            </button>
+          </div>
+          <button onclick="loadDefaultData()">
+            <span>🔄 Reset to Default</span>
+          </button>
+
+          <div class="section-title" style="margin-top: 20px">Presets</div>
+          <div class="preset-buttons">
+            <div class="preset-btn" onclick="loadPreset('action')">
+              ⚔️ Action
+            </div>
+            <div class="preset-btn" onclick="loadPreset('romance')">
+              💕 Romance
+            </div>
+            <div class="preset-btn" onclick="loadPreset('horror')">
+              👻 Horror
+            </div>
+            <div class="preset-btn" onclick="loadPreset('comedy')">
+              😄 Comedy
+            </div>
+            <div class="preset-btn" onclick="loadPreset('scifi')">
+              🚀 Sci-Fi
+            </div>
+            <div class="preset-btn" onclick="loadPreset('fantasy')">
+              🧙 Fantasy
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="posterCanvas" width="1920" height="1080"></canvas>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("posterCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let currentTheme = "default";
+
+      const themes = {
+        default: {
+          fontFamily: "Lexend",
+          titleWeight: "800",
+          descWeight: "400",
+          overlayStyle: "gradient",
+          glassBlur: 60,
+          colors: { primary: "#495F4A", secondary: "#010101" },
+        },
+        ios26: {
+          fontFamily: "Outfit, sans-serif",
+          titleWeight: "800",
+          descWeight: "400",
+          overlayStyle: "liquid",
+          glassBlur: 85,
+          transparency: 0.92,
+          colors: { primary: "#A8B5FF", secondary: "#E8D6FF" },
+          glowIntensity: 0.6,
+          refractive: true,
+        },
+        windows7: {
+          fontFamily: "Segoe UI, sans-serif",
+          titleWeight: "600",
+          descWeight: "400",
+          overlayStyle: "aero",
+          glassBlur: 45,
+          transparency: 0.6,
+          colors: { primary: "#4CC2FF", secondary: "#0078D7" },
+          glowIntensity: 0.8,
+          reflection: true,
+          aeroGlow: true,
+        },
+        minimalist: {
+          fontFamily: "Syne",
+          titleWeight: "800",
+          descWeight: "400",
+          overlayStyle: "minimal",
+          glassBlur: 0,
+          colors: { primary: "#FFFFFF", secondary: "#000000" },
+        },
+        darkfantasy: {
+          fontFamily: "Cinzel",
+          titleWeight: "900",
+          descWeight: "400",
+          overlayStyle: "gothic",
+          glassBlur: 50,
+          colors: { primary: "#6B0F1A", secondary: "#000000" },
+        },
+        romantic: {
+          fontFamily: "Playfair Display",
+          titleWeight: "700",
+          descWeight: "400",
+          overlayStyle: "soft",
+          glassBlur: 70,
+          colors: { primary: "#FFA8E2", secondary: "#FF6B9D" },
+        },
+        cyberpunk: {
+          fontFamily: "Syncopate",
+          titleWeight: "700",
+          descWeight: "400",
+          overlayStyle: "neon",
+          glassBlur: 45,
+          colors: { primary: "#00F5FF", secondary: "#FF00FF" },
+        },
+        retro: {
+          fontFamily: "Press Start 2P",
+          titleWeight: "400",
+          descWeight: "400",
+          overlayStyle: "retro",
+          glassBlur: 30,
+          colors: { primary: "#FF6EC7", secondary: "#FFA500" },
+        },
+        holographic: {
+          fontFamily: "Audiowide",
+          titleWeight: "400",
+          descWeight: "400",
+          overlayStyle: "hologram",
+          glassBlur: 65,
+          colors: { primary: "#FFD700", secondary: "#FF1493" },
+        },
+        matrix: {
+          fontFamily: "Russo One",
+          titleWeight: "400",
+          descWeight: "400",
+          overlayStyle: "digital",
+          glassBlur: 35,
+          colors: { primary: "#00FF41", secondary: "#000000" },
+        },
+        sunset: {
+          fontFamily: "Poppins",
+          titleWeight: "800",
+          descWeight: "500",
+          overlayStyle: "warm",
+          glassBlur: 55,
+          colors: { primary: "#FF6B35", secondary: "#F7931E" },
+        },
+        ocean: {
+          fontFamily: "Raleway",
+          titleWeight: "700",
+          descWeight: "500",
+          overlayStyle: "aqua",
+          glassBlur: 60,
+          colors: { primary: "#0077BE", secondary: "#00CED1" },
+        },
+        forest: {
+          fontFamily: "Oswald",
+          titleWeight: "700",
+          descWeight: "500",
+          overlayStyle: "natural",
+          glassBlur: 50,
+          colors: { primary: "#2D5016", secondary: "#6B8E23" },
+        },
+        cosmic: {
+          fontFamily: "Black Ops One",
+          titleWeight: "400",
+          descWeight: "400",
+          overlayStyle: "space",
+          glassBlur: 70,
+          colors: { primary: "#4B0082", secondary: "#8A2BE2" },
+        },
+        fire: {
+          fontFamily: "Permanent Marker",
+          titleWeight: "400",
+          descWeight: "400",
+          overlayStyle: "flame",
+          glassBlur: 45,
+          colors: { primary: "#FF4500", secondary: "#DC143C" },
+        },
+        ice: {
+          fontFamily: "Montserrat",
+          titleWeight: "700",
+          descWeight: "500",
+          overlayStyle: "frost",
+          glassBlur: 75,
+          colors: { primary: "#B0E0E6", secondary: "#4682B4" },
+        },
+      };
+
+      let config = {
+        canvas: { width: 1920, height: 1080 },
+        background: { color: "#000000" },
+        advanced: {
+          textShadow: { enable: false, x: 2, y: 2, blur: 10, color: "#000000" },
+          textStroke: { width: 0, color: "#000000" },
+          image: {
+            zoom: 100,
+            brightness: 100,
+            contrast: 100,
+            saturation: 100,
+            blur: 0,
+          },
+          effects: {
+            liquidIntensity: 0,
+            frosted: 0,
+            refraction: 0,
+            texture: "none",
+            textureOpacity: 20,
+            vignette: 0,
+            backdropBlur: 0,
+          },
+          aurora: {
+            enable: false,
+            speed: 1,
+            intensity: 50,
+            colors: ["#ff0080", "#7928ca", "#ff4d4d"],
+          },
+          logo: {
+            x: 1500,
+            y: 100,
+            scale: 1,
+            opacity: 1,
+            borderRadius: 0,
+            rotation: 0,
+            shadow: false,
+          },
+        },
+        layout: {
+          titleYOffset: 0,
+          descYOffset: 0,
+          autoFontScale: true,
+        },
+        overlay: {
+          x: 192,
+          y: 242,
+          width: 1250,
+          height: 595,
+          color: "rgba(255, 255, 255, 0.05)",
+          borderRadius: 32,
+          padding: { top: 97, right: 49, bottom: 97, left: 49 },
+          glassEffect: {
+            blur: 60,
+            gradient: {
+              type: "linear",
+              angle: 135,
+              stops: [
+                { color: "rgba(255, 255, 255, 0.2)", offset: 0 },
+                { color: "rgba(255, 255, 255, 0.05)", offset: 0.5 },
+                { color: "rgba(255, 255, 255, 0.1)", offset: 1 },
+              ],
+            },
+            border: { width: 1, color: "rgba(255, 255, 255, 0.2)" },
+            shadow: {
+              offsetX: 0,
+              offsetY: 8,
+              blur: 32,
+              color: "rgba(0, 0, 0, 0.3)",
+            },
+          },
+        },
+        tags: {
+          x: 230,
+          y: 53,
+          width: 644,
+          height: 34,
+          fontSize: 24,
+          color: "#FFFFFF",
+          fontFamily: "Inter",
+          fontWeight: "bold",
+          gap: 110,
+          smallCaps: false,
+        },
+        title: {
+          x: 241,
+          y: 433,
+          width: 1152,
+          fontSize: 78,
+          color: "#FFFEFA",
+          fontFamily: "Inter",
+          fontWeight: "700",
+          smallCaps: false,
+          italic: false,
+          letterSpacing: 0,
+        },
+        description: {
+          x: 241,
+          y: 529,
+          width: 874,
+          fontSize: 28,
+          color: "#FFFEFA",
+          fontFamily: "Inter",
+          fontWeight: "500",
+          lineHeight: 48.16,
+          letterSpacing: -0.84,
+        },
+        button: {
+          x: 241,
+          y: 692,
+          padding: { top: 19, right: 48, bottom: 19, left: 48 },
+          borderRadius: 999,
+          background: {
+            type: "linear-gradient",
+            angle: 90,
+            stops: [
+              { color: "#0F67B3", offset: 0 },
+              { color: "#B32D2E", offset: 1 },
+            ],
+          },
+          color: "#FFFEFA",
+          fontFamily: "Inter",
+          fontSize: 24,
+          fontWeight: "700",
+        },
+      };
+
+      let content = {
+        title: "ZULMAT FARZANDI",
+        description:
+          "Zulmat Farzandi - bu qorong'ulik va yovuzlik kuchlariga qarshi kurash haqida hikoya qiluvchi fantastik anime. Unda bosh qahramon zulmat ichidan kelgan iblisga qarashib, insoniyatni qutqarishga urinadi.",
+        buttonText: "TOMOSHA QILISH",
+        tags: ["ANIDEMONIC", "DRAMA", "JANGARI"],
+      };
+
+      let backgroundImage = null;
+      let logoImage = null;
+      let imagePosition = { x: 0, y: 0 };
+      let logoPosition = { x: 1500, y: 100 };
+      let isDragging = false;
+      let dragTarget = null; // 'background' or 'logo'
+      let lastMousePos = { x: 0, y: 0 };
+      let dynamicGradientColors = { primary: "#495F4A", secondary: "#010101" };
+
+      // Tab switching
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((c) => c.classList.remove("active"));
+          tab.classList.add("active");
+          document
+            .querySelector(`[data-content="${tab.dataset.tab}"]`)
+            .classList.add("active");
+        });
+      });
+
+      // Theme switching
+      document.querySelectorAll(".theme-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document
+            .querySelectorAll(".theme-card")
+            .forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          currentTheme = card.dataset.theme;
+          applyTheme(currentTheme);
+          renderPoster();
+        });
+      });
+
+      function rgbToHex(rgb) {
+        if (rgb.startsWith("#")) return rgb;
+        const match = rgb.match(/\d+/g);
+        if (!match) return "#000000";
+        const r = parseInt(match[0]),
+          g = parseInt(match[1]),
+          b = parseInt(match[2]);
+        return (
+          "#" +
+          ((1 << 24) + (r << 16) + (g << 8) + b)
+            .toString(16)
+            .slice(1)
+            .toUpperCase()
+        );
+      }
+
+      function applyTheme(themeName) {
+        const theme = themes[themeName];
+        document.getElementById("titleFont").value = theme.fontFamily;
+        document.getElementById("descFont").value = theme.fontFamily;
+        document.getElementById("titleWeight").value = theme.titleWeight;
+        document.getElementById("descWeight").value = theme.descWeight;
+        document.getElementById("blurIntensity").value = theme.glassBlur;
+        document.getElementById("blurIntensityValue").textContent =
+          theme.glassBlur;
+
+        dynamicGradientColors = theme.colors;
+        document.getElementById("gradientPrimary").value = theme.colors.primary;
+        document.getElementById("gradientPrimaryText").value =
+          theme.colors.primary;
+        document.getElementById("gradientSecondary").value =
+          theme.colors.secondary;
+        document.getElementById("gradientSecondaryText").value =
+          theme.colors.secondary;
+
+        updateFontPreview();
+      }
+
+      function extractDominantColors(img) {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        const maxSize = 100;
+        const ratio = Math.min(maxSize / img.width, maxSize / img.height);
+        canvas.width = img.width * ratio;
+        canvas.height = img.height * ratio;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        const colors = [];
+        const step = 10;
+
+        for (let i = 0; i < data.length; i += step * 4) {
+          const r = data[i],
+            g = data[i + 1],
+            b = data[i + 2],
+            a = data[i + 3];
+          if (a > 128) colors.push({ r, g, b });
+        }
+
+        const clusters = [];
+        const clusterThreshold = 30;
+
+        colors.forEach((color) => {
+          let foundCluster = false;
+          for (let cluster of clusters) {
+            const distance = Math.sqrt(
+              Math.pow(color.r - cluster.r, 2) +
+                Math.pow(color.g - cluster.g, 2) +
+                Math.pow(color.b - cluster.b, 2),
+            );
+            if (distance < clusterThreshold) {
+              cluster.count++;
+              cluster.r =
+                (cluster.r * (cluster.count - 1) + color.r) / cluster.count;
+              cluster.g =
+                (cluster.g * (cluster.count - 1) + color.g) / cluster.count;
+              cluster.b =
+                (cluster.b * (cluster.count - 1) + color.b) / cluster.count;
+              foundCluster = true;
+              break;
+            }
+          }
+          if (!foundCluster)
+            clusters.push({ r: color.r, g: color.g, b: color.b, count: 1 });
+        });
+
+        clusters.sort((a, b) => b.count - a.count);
+
+        if (clusters.length >= 2) {
+          const colors = {
+            primary: `rgb(${Math.round(clusters[0].r)}, ${Math.round(clusters[0].g)}, ${Math.round(clusters[0].b)})`,
+            secondary: `rgb(${Math.round(clusters[1].r)}, ${Math.round(clusters[1].g)}, ${Math.round(clusters[1].b)})`,
+          };
+
+          const primaryHex = rgbToHex(colors.primary);
+          const secondaryHex = rgbToHex(colors.secondary);
+
+          // --- AUTO DESIGN LOGIC (v7.0 Fixed) ---
+          // Automatically sync UI colors using Hex for compatibility
+          document.getElementById("titleColor").value = primaryHex;
+          document.getElementById("titleColorText").value = primaryHex;
+          document.getElementById("buttonColor1").value = primaryHex;
+          document.getElementById("buttonColor1Text").value = primaryHex;
+          document.getElementById("buttonColor2").value = secondaryHex;
+          document.getElementById("buttonColor2Text").value = secondaryHex;
+
+          return { primary: primaryHex, secondary: secondaryHex };
+        }
+        return { primary: "#495F4A", secondary: "#010101" };
+      }
+
+      document
+        .getElementById("backgroundFile")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              const img = new Image();
+              img.onload = function () {
+                backgroundImage = img;
+                imagePosition = { x: 0, y: 0 };
+                const colors = extractDominantColors(img);
+                dynamicGradientColors = colors;
+                document.getElementById("gradientPrimary").value =
+                  colors.primary;
+                document.getElementById("gradientPrimaryText").value =
+                  colors.primary;
+                document.getElementById("gradientSecondary").value =
+                  colors.secondary;
+                document.getElementById("gradientSecondaryText").value =
+                  colors.secondary;
+                document.getElementById("previewImg").src = img.src;
+                document.getElementById("imagePreview").style.display = "block";
+                renderPoster();
+              };
+              img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      function removeBackgroundImage() {
+        backgroundImage = null;
+        imagePosition = { x: 0, y: 0 };
+        document.getElementById("backgroundFile").value = "";
+        document.getElementById("imagePreview").style.display = "none";
+        renderPoster();
+      }
+
+      // --- LOGO LOGIC (v6.0) ---
+      document
+        .getElementById("logoFile")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              const img = new Image();
+              img.onload = function () {
+                logoImage = img;
+                document.getElementById("logoPreviewImg").src = img.src;
+                document.getElementById("logoPreviewWrapper").style.display =
+                  "block";
+                renderPoster();
+              };
+              img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      function removeLogo() {
+        logoImage = null;
+        document.getElementById("logoFile").value = "";
+        document.getElementById("logoPreviewWrapper").style.display = "none";
+        renderPoster();
+      }
+
+      function drawBackground() {
+        if (backgroundImage) {
+          ctx.save();
+
+          // High quality smoothing (v8.0/v9.0)
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          const imgConfig = config.advanced.image;
+          const fitMode = document.getElementById("backgroundFit").value;
+          const sharpness = parseInt(
+            document.getElementById("imageSharpness").value,
+          );
+          const fullPoster = document.getElementById("fullPosterMode").checked;
+          const hdr =
+            parseInt(document.getElementById("hdrIntensity").value) / 100;
+
+          // HDR Enhancement Logic (v9.0)
+          let contrastBoost = 100 + sharpness * 0.5;
+          let brightBoost = 100 - sharpness * 0.1;
+          let satBoost = 100;
+
+          if (fullPoster) {
+            // Stronger HDR tuning in Full Mode
+            contrastBoost += hdr * 40;
+            satBoost += hdr * 60;
+            brightBoost += hdr * 10;
+          }
+
+          ctx.filter = `brightness(${(imgConfig.brightness * brightBoost) / 100}%) contrast(${(imgConfig.contrast * contrastBoost) / 100}%) saturate(${(imgConfig.saturation * satBoost) / 100}%) blur(${imgConfig.blur}px)`;
+
+          const canvasW = config.canvas.width;
+          const canvasH = config.canvas.height;
+          const imgW = backgroundImage.width;
+          const imgH = backgroundImage.height;
+          const zoom = imgConfig.zoom / 100;
+
+          let drawWidth, drawHeight;
+
+          // In Full Poster Mode, we always fill the ENTIRE canvas
+          if (fullPoster || fitMode === "cover") {
+            const scale = Math.max(canvasW / imgW, canvasH / imgH);
+            drawWidth = imgW * scale * zoom;
+            drawHeight = imgH * scale * zoom;
+          } else if (fitMode === "contain") {
+            const scale = Math.min(canvasW / imgW, canvasH / imgH);
+            drawWidth = imgW * scale * zoom;
+            drawHeight = imgH * scale * zoom;
+          } else {
+            // stretch
+            drawWidth = canvasW * zoom;
+            drawHeight = canvasH * zoom;
+          }
+
+          const drawX = (canvasW - drawWidth) / 2 + imagePosition.x;
+          const drawY = (canvasH - drawHeight) / 2 + imagePosition.y;
+
+          ctx.drawImage(backgroundImage, drawX, drawY, drawWidth, drawHeight);
+
+          ctx.filter = "none";
+
+          if (!fullPoster) {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+            ctx.fillRect(0, 0, canvasW, canvasH);
+          } else if (hdr > 0) {
+            // Subtle Vignette for HDR depth
+            const grad = ctx.createRadialGradient(
+              canvasW / 2,
+              canvasH / 2,
+              0,
+              canvasW / 2,
+              canvasH / 2,
+              canvasW / 1.2,
+            );
+            grad.addColorStop(0, "rgba(0,0,0,0)");
+            grad.addColorStop(1, `rgba(0,0,0,${0.3 * hdr})`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvasW, canvasH);
+          }
+
+          ctx.restore();
+        } else {
+          ctx.fillStyle = config.background.color;
+          ctx.fillRect(0, 0, config.canvas.width, config.canvas.height);
+        }
+      }
+
+      function drawTrapezoidGradient() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(1153, 0);
+        ctx.lineTo(921, 1080);
+        ctx.lineTo(0, 1080);
+        ctx.closePath();
+
+        const primary = document.getElementById("gradientPrimary").value;
+        const secondary = document.getElementById("gradientSecondary").value;
+        const gradient = ctx.createLinearGradient(1153, 0, 0, 1060.5);
+        gradient.addColorStop(0, primary);
+        gradient.addColorStop(1, secondary);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBackdropFilter() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(1153, 0);
+        ctx.lineTo(1920, 0);
+        ctx.lineTo(1920, 1080);
+        ctx.lineTo(921, 1080);
+        ctx.closePath();
+
+        const overlayOpacity =
+          parseInt(document.getElementById("overlayOpacity").value) / 100;
+        ctx.fillStyle = `rgba(255, 255, 255, ${overlayOpacity * 0.25})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${overlayOpacity * 0.5})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawOverlay() {
+        const ov = config.overlay;
+        const adv = config.advanced.effects || {
+          liquidIntensity: 0,
+          frosted: 0,
+          refraction: 0,
+          texture: "none",
+          textureOpacity: 20,
+        };
+        const aurora = config.advanced.aurora || { enable: false };
+
+        const borderRadius = parseInt(
+          document.getElementById("borderRadius").value,
+        );
+        const overlayOpacity =
+          parseInt(document.getElementById("overlayOpacity").value) / 100;
+
+        ctx.save();
+
+        // --- AURORA EFFECT (Behind Glass) ---
+        if (aurora.enable) {
+          ctx.save();
+          const time = Date.now() * 0.001 * (aurora.speed || 1);
+          // Simple dynamic mesh gradient simulation
+          // We draw large blurred circles to simulate aura
+          ctx.filter = "blur(60px)";
+          ctx.globalAlpha = (aurora.intensity || 50) / 100;
+          ctx.globalCompositeOperation = "screen";
+
+          const colors = aurora.colors || ["#ff0080", "#7928ca", "#ff4d4d"];
+
+          ctx.fillStyle = colors[0];
+          ctx.beginPath();
+          ctx.arc(
+            config.canvas.width * 0.3 + Math.sin(time) * 50,
+            config.canvas.height * 0.4 + Math.cos(time * 0.8) * 50,
+            400,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+
+          ctx.fillStyle = colors[1];
+          ctx.beginPath();
+          ctx.arc(
+            config.canvas.width * 0.7 - Math.cos(time) * 50,
+            config.canvas.height * 0.6 + Math.sin(time * 0.5) * 50,
+            450,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        // Frosted / Liquid Effect Shape
+        // If liquid intensity is high, we could distort the rect, but for now standard roundRect
+        ctx.roundRect(ov.x, ov.y, ov.width, ov.height, borderRadius);
+
+        // Shadow
+        ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
+        ctx.shadowBlur = ov.glassEffect.shadow.blur;
+        ctx.shadowOffsetY = ov.glassEffect.shadow.offsetY;
+        ctx.shadowOffsetX = ov.glassEffect.shadow.offsetX;
+
+        const gradient = ctx.createLinearGradient(
+          ov.x,
+          ov.y,
+          ov.x + ov.width,
+          ov.y + ov.height,
+        );
+
+        // Adjust opacity based on Frosted effect (more frosted = more opaque/white)
+        const frostFactor = (adv.frosted || 0) / 100;
+        const baseOp = overlayOpacity + frostFactor * 0.2;
+
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, baseOp)})`);
+        gradient.addColorStop(
+          0.5,
+          `rgba(255, 255, 255, ${Math.min(1, baseOp * 0.75)})`,
+        );
+        gradient.addColorStop(
+          1,
+          `rgba(255, 255, 255, ${Math.min(1, baseOp * 0.85)})`,
+        );
+
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Refraction / Shine
+        if (adv.refraction > 0) {
+          ctx.save();
+          ctx.clip();
+          const shineGrad = ctx.createLinearGradient(
+            ov.x,
+            ov.y,
+            ov.x,
+            ov.y + ov.height,
+          );
+          shineGrad.addColorStop(
+            0,
+            `rgba(255, 255, 255, ${(adv.refraction / 100) * 0.4})`,
+          );
+          shineGrad.addColorStop(0.5, `rgba(255, 255, 255, 0)`);
+          shineGrad.addColorStop(
+            1,
+            `rgba(255, 255, 255, ${(adv.refraction / 100) * 0.2})`,
+          );
+          ctx.fillStyle = shineGrad;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, overlayOpacity * 1.25)})`;
+
+        // Liquid Border (thicker/warped perception)
+        ctx.lineWidth = 2 + (adv.liquidIntensity || 0) / 20;
+        ctx.stroke();
+
+        // Texture Overlay
+        if (adv.texture && adv.texture !== "none") {
+          ctx.save();
+          ctx.clip();
+          ctx.globalAlpha = (adv.textureOpacity || 20) / 100;
+          ctx.globalCompositeOperation = "overlay";
+
+          if (adv.texture === "noise") {
+            // Simulate noise with a pattern or simple fill for v5
+            ctx.fillStyle = "#808080";
+            // In real v5 we'd use a noise pattern image, but color overlay works for tint
+            ctx.fillRect(ov.x, ov.y, ov.width, ov.height);
+          } else if (adv.texture === "paper") {
+            ctx.fillStyle = "#f4ebd0";
+            ctx.fillRect(ov.x, ov.y, ov.width, ov.height);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawTags() {
+        const tagConfig = config.tags;
+        let tagsSize = parseInt(document.getElementById("tagsSize").value);
+        const tagsColor = document.getElementById("tagsColor").value;
+        const tagsGap = parseInt(document.getElementById("tagsGap").value);
+        const tagsSmallCaps = document.getElementById("tagsSmallCaps").checked;
+
+        const fontName = tagConfig.fontFamily || "Inter";
+        // Smart Scaling
+        tagsSize = getScaledFontSize(fontName, tagsSize);
+
+        ctx.save();
+        ctx.textAlign = "left";
+        ctx.fillStyle = tagsColor;
+
+        let currentX = tagConfig.x;
+        const centerY = tagConfig.y + tagConfig.height / 2;
+
+        const tagsArray = document
+          .getElementById("tags")
+          .value.split(",")
+          .map((t) => t.trim())
+          .filter((t) => t);
+
+        tagsArray.forEach((tag) => {
+          let textToDraw = tag.toUpperCase();
+
+          if (tagsSmallCaps) {
+            // Draw using Manual Small Caps helper
+            // We need to advance X manually. Since helper draws, we guess width.
+            // Simplified approach: Draw normally if we can't measure custom rendering width easily here
+            // without rendering.
+
+            // Actually, let's use the helper. To advance X correctly, we might need a version of helper that returns width
+            // Or just use measureText as approximation (since uppercase W is max width anyway)
+
+            drawSmallCapsText(
+              ctx,
+              tag,
+              currentX,
+              centerY,
+              fontName,
+              tagsSize,
+              tagConfig.fontWeight,
+              tagsColor,
+              0,
+              "start",
+            );
+
+            // Approximate width advance (Standard uppercase width is close enough for spacing)
+            ctx.font = `${tagConfig.fontWeight} ${tagsSize}px ${fontName}`;
+            const w = ctx.measureText(textToDraw).width;
+            currentX += w + tagsGap;
+          } else {
+            ctx.font = `${tagConfig.fontWeight} ${tagsSize}px ${fontName}`;
+            ctx.textBaseline = "middle";
+            ctx.fillText(textToDraw, currentX, centerY);
+            const w = ctx.measureText(textToDraw).width;
+            currentX += w + tagsGap;
+          }
+        });
+
+        ctx.restore();
+      }
+
+      // Font Scaling Factors (to normalize visual size)
+      const fontScaleFactors = {
+        Inter: 1.0,
+        "Bebas Neue": 1.25,
+        Orbitron: 0.95,
+        Righteous: 1.05,
+        "Russo One": 1.0,
+        Oswald: 1.1,
+        Montserrat: 1.0,
+        Raleway: 1.0,
+        Poppins: 1.0,
+        Audiowide: 1.05,
+        "Black Ops One": 1.0,
+        "Press Start 2P": 0.85,
+        "Permanent Marker": 1.0,
+        Cinzel: 1.1,
+        "Playfair Display": 1.1,
+        "Dancing Script": 1.4,
+        "Great Vibes": 1.5,
+        Sacramento: 1.5,
+        Lobster: 1.15,
+        Satisfy: 1.15,
+        "Shadows Into Light": 1.1,
+        Caveat: 1.3,
+        Syncopate: 0.85,
+        Syne: 1.1,
+        Lexend: 1.0,
+        "Space Grotesk": 1.0,
+        Outfit: 1.0,
+      };
+
+      function getScaledFontSize(fontName, baseSize) {
+        if (!document.getElementById("autoFontScale").checked) return baseSize;
+        const factor = fontScaleFactors[fontName] || 1.0;
+        return baseSize * factor;
+      }
+
+      function drawSmallCapsText(
+        ctx,
+        text,
+        x,
+        y,
+        font,
+        size,
+        weight,
+        color,
+        letterSpacing,
+        align = "start",
+        shadow = null,
+        stroke = null,
+      ) {
+        ctx.save();
+        ctx.textAlign = "left"; // Always draw left-aligned then adjust for center
+        ctx.fillStyle = color;
+
+        const smallScale = 0.75;
+        const spacing = letterSpacing || 0;
+
+        // Calculate total width first for centering
+        let totalWidth = 0;
+        const chars = text.split("");
+        const charData = chars.map((char) => {
+          const isUpper =
+            char === char.toUpperCase() && char !== char.toLowerCase();
+          const currentSize = isUpper ? size : size * smallScale;
+          ctx.font = `${weight} ${currentSize}px ${font}`;
+          const width = ctx.measureText(char.toUpperCase()).width; // Always render uppercase
+          return {
+            char: char.toUpperCase(),
+            size: currentSize,
+            width: width,
+            isUpper,
+          };
+        });
+
+        totalWidth =
+          charData.reduce((acc, curr) => acc + curr.width + spacing, 0) -
+          spacing;
+
+        let startX = x;
+        if (align === "center") startX = x - totalWidth / 2;
+        else if (align === "right") startX = x - totalWidth;
+
+        // Draw loop
+        let currentX = startX;
+
+        // Apply shadow/stroke globally or per char?
+        // Context shadow works best if applied once, but font size changes reset context font.
+        if (shadow && shadow.enable) {
+          ctx.shadowColor = shadow.color;
+          ctx.shadowOffsetX = shadow.x;
+          ctx.shadowOffsetY = shadow.y;
+          ctx.shadowBlur = shadow.blur;
+        }
+
+        charData.forEach((item) => {
+          ctx.font = `${weight} ${item.size}px ${font}`;
+
+          if (stroke && stroke.width > 0) {
+            ctx.lineWidth = stroke.width;
+            ctx.strokeStyle = stroke.color;
+            ctx.strokeText(item.char, currentX, y);
+          }
+
+          ctx.fillText(item.char, currentX, y);
+          currentX += item.width + spacing;
+        });
+
+        ctx.restore();
+      }
+
+      function drawTitle() {
+        const titleConfig = config.title;
+        const advText = config.advanced;
+        let baseSize = parseInt(document.getElementById("titleSize").value);
+        const titleColor = document.getElementById("titleColor").value;
+        const titleFont = document.getElementById("titleFont").value;
+        const titleWeight = document.getElementById("titleWeight").value;
+        const titleSmallCaps =
+          document.getElementById("titleSmallCaps").checked;
+        const titleItalic = document.getElementById("titleItalic").checked;
+        const titleLetterSpacing = parseFloat(
+          document.getElementById("titleLetterSpacing").value,
+        );
+
+        // Apply Smart Scaling
+        const titleSize = getScaledFontSize(titleFont, baseSize);
+
+        ctx.save();
+        const fontStyle = titleItalic ? "italic " : "";
+
+        const titleY = titleConfig.y + (config.layout.titleYOffset || 0);
+
+        // If Small Caps is ENABLED, use the new Manual Renderer
+        if (titleSmallCaps) {
+          drawSmallCapsText(
+            ctx,
+            content.title,
+            titleConfig.x,
+            titleY,
+            titleFont,
+            titleSize,
+            titleWeight,
+            titleColor,
+            titleLetterSpacing,
+            "left",
+            advText.textShadow,
+            advText.textStroke,
+          );
+          ctx.restore();
+          return;
+        }
+
+        // Standard Rendering
+        ctx.font = `${fontStyle}${titleWeight} ${titleSize}px ${titleFont}`;
+
+        if (titleLetterSpacing !== 0) {
+          ctx.letterSpacing = titleLetterSpacing + "px";
+        }
+
+        // Text Shadow
+        if (advText.textShadow.enable) {
+          ctx.shadowColor = advText.textShadow.color;
+          ctx.shadowOffsetX = advText.textShadow.x;
+          ctx.shadowOffsetY = advText.textShadow.y;
+          ctx.shadowBlur = advText.textShadow.blur;
+        }
+
+        // Stroke
+        if (advText.textStroke.width > 0) {
+          ctx.lineWidth = advText.textStroke.width;
+          ctx.strokeStyle = advText.textStroke.color;
+          ctx.strokeText(content.title, titleConfig.x, titleY);
+        }
+
+        ctx.fillStyle = titleColor;
+        ctx.fillText(content.title, titleConfig.x, titleY);
+        ctx.restore();
+      }
+
+      function drawDescription() {
+        const descConfig = config.description;
+        let descSize = parseInt(document.getElementById("descSize").value);
+        const descColor = document.getElementById("descColor").value;
+        const descFont = document.getElementById("descFont").value;
+        const descWeight = document.getElementById("descWeight").value;
+
+        // Use the new v8.0 lineSpacing slider
+        const lineSpacingVal = parseFloat(
+          document.getElementById("lineSpacing").value,
+        );
+
+        descSize = getScaledFontSize(descFont, descSize);
+
+        ctx.save();
+        ctx.font = `${descWeight} ${descSize}px ${descFont}`;
+        ctx.fillStyle = descColor;
+
+        const descY = descConfig.y + (config.layout.descYOffset || 0);
+        const paragraphs = document
+          .getElementById("description")
+          .value.split("\n");
+        let currentY = descY;
+        const lineHeightPixel = descSize * lineSpacingVal;
+
+        paragraphs.forEach((paragraph) => {
+          const words = paragraph.split(" ");
+          let line = "";
+
+          for (let i = 0; i < words.length; i++) {
+            const testLine = line + words[i] + " ";
+            const metrics = ctx.measureText(testLine);
+            if (metrics.width > descConfig.width && i > 0) {
+              ctx.fillText(line.trim(), descConfig.x, currentY);
+              line = words[i] + " ";
+              currentY += lineHeightPixel;
+            } else {
+              line = testLine;
+            }
+          }
+          ctx.fillText(line.trim(), descConfig.x, currentY);
+          currentY += lineHeightPixel;
+        });
+
+        ctx.restore();
+      }
+
+      function drawLogo() {
+        if (!logoImage) return;
+        ctx.save();
+        const logoCfg = config.advanced.logo;
+        const logoBR = parseInt(
+          document.getElementById("logoBorderRadius").value,
+        );
+        const logoRot =
+          (parseInt(document.getElementById("logoRotation").value) * Math.PI) /
+          180;
+        const hasShadow = document.getElementById("logoShadow").checked;
+
+        ctx.globalAlpha = logoCfg.opacity;
+
+        const drawWidth = logoImage.width * logoCfg.scale;
+        const drawHeight = logoImage.height * logoCfg.scale;
+
+        // Positioning with Rotation
+        ctx.translate(
+          logoPosition.x + drawWidth / 2,
+          logoPosition.y + drawHeight / 2,
+        );
+        ctx.rotate(logoRot);
+
+        if (hasShadow) {
+          ctx.shadowColor = "rgba(0,0,0,0.5)";
+          ctx.shadowBlur = 20;
+          ctx.shadowOffsetY = 10;
+        }
+
+        if (logoBR > 0) {
+          ctx.beginPath();
+          ctx.roundRect(
+            -drawWidth / 2,
+            -drawHeight / 2,
+            drawWidth,
+            drawHeight,
+            logoBR,
+          );
+          ctx.clip();
+        }
+
+        ctx.drawImage(
+          logoImage,
+          -drawWidth / 2,
+          -drawHeight / 2,
+          drawWidth,
+          drawHeight,
+        );
+        ctx.restore();
+      }
+
+      function drawButton() {
+        const buttonConfig = config.button;
+        const color1 = document.getElementById("buttonColor1").value;
+        const color2 = document.getElementById("buttonColor2").value;
+        const buttonTextColor =
+          document.getElementById("buttonTextColor").value;
+        const buttonPadding = parseInt(
+          document.getElementById("buttonPadding").value,
+        );
+        const buttonBorderRadius = parseInt(
+          document.getElementById("buttonBorderRadius").value,
+        );
+
+        ctx.save();
+        ctx.font = `${buttonConfig.fontWeight} ${buttonConfig.fontSize}px ${buttonConfig.fontFamily}`;
+        const textWidth = ctx.measureText(content.buttonText).width;
+        const buttonWidth = textWidth + buttonPadding * 2 + 60;
+        const buttonHeight = buttonConfig.fontSize + buttonPadding * 2;
+
+        const gradient = ctx.createLinearGradient(
+          buttonConfig.x,
+          buttonConfig.y,
+          buttonConfig.x + buttonWidth,
+          buttonConfig.y,
+        );
+        gradient.addColorStop(0, color1);
+        gradient.addColorStop(1, color2);
+
+        ctx.beginPath();
+        ctx.roundRect(
+          buttonConfig.x,
+          buttonConfig.y,
+          buttonWidth,
+          buttonHeight,
+          buttonBorderRadius,
+        );
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        ctx.fillStyle = buttonTextColor;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(
+          content.buttonText,
+          buttonConfig.x + buttonWidth / 2,
+          buttonConfig.y + buttonHeight / 2,
+        );
+        ctx.restore();
+      }
+
+      function renderPoster() {
+        content.title = document.getElementById("title").value;
+        content.description = document.getElementById("description").value;
+        content.buttonText = document.getElementById("buttonText").value;
+        content.tags = document
+          .getElementById("tags")
+          .value.split(",")
+          .map((t) => t.trim());
+
+        const fullPoster = document.getElementById("fullPosterMode").checked;
+
+        ctx.clearRect(0, 0, config.canvas.width, config.canvas.height);
+        drawBackground();
+
+        // If Full Poster Mode is active, we skip the standard layout elements
+        if (!fullPoster) {
+          drawTrapezoidGradient();
+          drawBackdropFilter();
+          drawOverlay();
+        } else {
+          // In Full Mode, maybe a subtle text protection shadow/gradient for legibility
+          const grad = ctx.createLinearGradient(0, 1080, 0, 500);
+          grad.addColorStop(0, "rgba(0,0,0,0.4)");
+          grad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 500, 1920, 580);
+        }
+
+        drawTags();
+        drawTitle();
+        drawDescription();
+        drawButton();
+        drawLogo();
+      }
+
+      function exportToPNG() {
+        const quality = parseFloat(
+          document.getElementById("exportQuality").value,
+        );
+        const tempCanvas = document.createElement("canvas");
+        const tempCtx = tempCanvas.getContext("2d");
+        tempCanvas.width = 1920 * quality;
+        tempCanvas.height = 1080 * quality;
+        tempCtx.scale(quality, quality);
+        tempCtx.drawImage(canvas, 0, 0);
+
+        const link = document.createElement("a");
+        link.download = `anime-poster-${currentTheme}-${Date.now()}.png`;
+        link.href = tempCanvas.toDataURL("image/png");
+        link.click();
+      }
+
+      function exportToJPG() {
+        const quality = parseFloat(
+          document.getElementById("exportQuality").value,
+        );
+        const tempCanvas = document.createElement("canvas");
+        const tempCtx = tempCanvas.getContext("2d");
+        tempCanvas.width = 1920 * quality;
+        tempCanvas.height = 1080 * quality;
+        tempCtx.scale(quality, quality);
+        tempCtx.drawImage(canvas, 0, 0);
+
+        const link = document.createElement("a");
+        link.download = `anime-poster-${currentTheme}-${Date.now()}.jpg`;
+        link.href = tempCanvas.toDataURL("image/jpeg", 0.95);
+        link.click();
+      }
+
+      function loadDefaultData() {
+        document.getElementById("title").value = "ZULMAT FARZANDI";
+        document.getElementById("description").value =
+          "Zulmat Farzandi - bu qorong'ulik va yovuzlik kuchlariga qarshi kurash haqida hikoya qiluvchi fantastik anime. Unda bosh qahramon zulmat ichidan kelgan iblisga qarashib, insoniyatni qutqarishga urinadi.";
+        document.getElementById("buttonText").value = "TOMOSHA QILISH";
+        document.getElementById("tags").value = "ANIDEMONIC, DRAMA, JANGARI";
+        document.getElementById("titleSize").value = 78;
+        document.getElementById("descSize").value = 28;
+        document.getElementById("overlayOpacity").value = 40;
+        document.getElementById("borderRadius").value = 32;
+        document.getElementById("titleSmallCaps").checked = false;
+        document.getElementById("titleItalic").checked = false;
+        document.getElementById("tagsSmallCaps").checked = false;
+        removeBackgroundImage();
+        updateAllRangeValues();
+        renderPoster();
+      }
+
+      function randomizeColors() {
+        const randomColor = () =>
+          "#" +
+          Math.floor(Math.random() * 16777215)
+            .toString(16)
+            .padStart(6, "0");
+
+        const colors = [
+          "#667eea",
+          "#764ba2",
+          "#f093fb",
+          "#f5576c",
+          "#4facfe",
+          "#00f2fe",
+          "#43e97b",
+          "#38f9d7",
+          "#fa709a",
+          "#fee140",
+          "#30cfd0",
+          "#330867",
+          "#FF6EC7",
+          "#FFA500",
+          "#00FF41",
+          "#FF4500",
+          "#4B0082",
+          "#FFD700",
+        ];
+
+        const randomFromArray = () =>
+          colors[Math.floor(Math.random() * colors.length)];
+
+        document.getElementById("titleColor").value = randomFromArray();
+        document.getElementById("titleColorText").value =
+          document.getElementById("titleColor").value;
+        document.getElementById("buttonColor1").value = randomFromArray();
+        document.getElementById("buttonColor1Text").value =
+          document.getElementById("buttonColor1").value;
+        document.getElementById("buttonColor2").value = randomFromArray();
+        document.getElementById("buttonColor2Text").value =
+          document.getElementById("buttonColor2").value;
+        document.getElementById("gradientPrimary").value = randomFromArray();
+        document.getElementById("gradientPrimaryText").value =
+          document.getElementById("gradientPrimary").value;
+        document.getElementById("gradientSecondary").value = randomFromArray();
+        document.getElementById("gradientSecondaryText").value =
+          document.getElementById("gradientSecondary").value;
+        renderPoster();
+      }
+
+      function copyToClipboard() {
+        canvas.toBlob((blob) => {
+          navigator.clipboard
+            .write([new ClipboardItem({ "image/png": blob })])
+            .then(() => {
+              alert("✅ Poster copied to clipboard!");
+            })
+            .catch(() => {
+              alert("❌ Failed to copy. Try downloading instead.");
+            });
+        });
+      }
+
+      function setButtonGradient(color1, color2) {
+        document.getElementById("buttonColor1").value = color1;
+        document.getElementById("buttonColor1Text").value = color1;
+        document.getElementById("buttonColor2").value = color2;
+        document.getElementById("buttonColor2Text").value = color2;
+        renderPoster();
+      }
+
+      function loadPreset(preset) {
+        const presets = {
+          action: {
+            title: "JANG USTUNI",
+            desc: "Qahramonlar kuchli dushmanlar bilan jang qilib, dunyoni qutqarish uchun kurashadi.",
+            button: "JANGGA TAYYOR",
+            tags: "ACTION, SHOUNEN, ADVENTURE",
+          },
+          romance: {
+            title: "SEVGI HIKOYASI",
+            desc: "Ikki yosh inson bir-birlariga oshiq bo'lib, hayotning murakkab yo'llarini bosib o'tishadi.",
+            button: "SEVGI TOPISH",
+            tags: "ROMANCE, DRAMA, SLICE OF LIFE",
+          },
+          horror: {
+            title: "QORONG'ULIK",
+            desc: "Dahshatli sirlar va qo'rqinchli voqealar ortida yashiringan haqiqatni topish uchun kurash.",
+            button: "SIRNI KASHF ET",
+            tags: "HORROR, THRILLER, MYSTERY",
+          },
+          comedy: {
+            title: "KULGU DUNYOSI",
+            desc: "Kulgili voqealar va ajoyib karakterlar bilan to'ldirilgan hayajonli sarguzashtlar.",
+            button: "KULISHGA TAYYOR",
+            tags: "COMEDY, SLICE OF LIFE, SCHOOL",
+          },
+          scifi: {
+            title: "KELAJAK DUNYOSI",
+            desc: "Ilg'or texnologiya va kosmik sarguzashtlar bilan to'ldirilgan fantastik dunyo.",
+            button: "KASHF QILISH",
+            tags: "SCI-FI, MECHA, SPACE",
+          },
+          fantasy: {
+            title: "SEHRLI OLAMLAR",
+            desc: "Sehrgar va jangchilar sehrli kuchlar yordamida yovuzlik bilan kurashadi.",
+            button: "SARGUZASHT",
+            tags: "FANTASY, MAGIC, ADVENTURE",
+          },
+        };
+
+        const p = presets[preset];
+        document.getElementById("title").value = p.title;
+        document.getElementById("description").value = p.desc;
+        document.getElementById("buttonText").value = p.button;
+        document.getElementById("tags").value = p.tags;
+
+        // Auto-apply appropriate v8.0 theme
+        if (preset === "action" || preset === "scifi") applyTheme("cyberpunk");
+        else if (preset === "romance") applyTheme("romantic");
+        else if (preset === "horror") applyTheme("darkfantasy");
+        else if (preset === "fantasy") applyTheme("cosmic");
+        else applyTheme("default");
+
+        renderPoster();
+      }
+
+      function updateFontPreview() {
+        const titleFont = document.getElementById("titleFont").value;
+        document.getElementById("titleFontPreview").style.fontFamily =
+          titleFont;
+      }
+
+      function updateAllRangeValues() {
+        document.getElementById("titleSizeValue").textContent =
+          document.getElementById("titleSize").value + "px";
+        document.getElementById("descSizeValue").textContent =
+          document.getElementById("descSize").value + "px";
+        document.getElementById("overlayOpacityValue").textContent =
+          document.getElementById("overlayOpacity").value + "%";
+        document.getElementById("borderRadiusValue").textContent =
+          document.getElementById("borderRadius").value + "px";
+        document.getElementById("blurIntensityValue").textContent =
+          document.getElementById("blurIntensity").value;
+        document.getElementById("buttonPaddingValue").textContent =
+          document.getElementById("buttonPadding").value + "px";
+        document.getElementById("buttonBorderRadiusValue").textContent =
+          document.getElementById("buttonBorderRadius").value + "px";
+        document.getElementById("tagsGapValue").textContent =
+          document.getElementById("tagsGap").value + "px";
+        document.getElementById("tagsSizeValue").textContent =
+          document.getElementById("tagsSize").value + "px";
+        document.getElementById("lineHeightValue").textContent =
+          document.getElementById("lineHeight").value;
+        document.getElementById("titleLetterSpacingValue").textContent =
+          document.getElementById("titleLetterSpacing").value + "px";
+      }
+
+      // Event listeners
+      document.getElementById("title").addEventListener("input", renderPoster);
+      document
+        .getElementById("description")
+        .addEventListener("input", renderPoster);
+      document
+        .getElementById("buttonText")
+        .addEventListener("input", renderPoster);
+      document.getElementById("tags").addEventListener("input", renderPoster);
+      document.getElementById("titleFont").addEventListener("change", () => {
+        updateFontPreview();
+        renderPoster();
+      });
+      document
+        .getElementById("descFont")
+        .addEventListener("change", renderPoster);
+      document
+        .getElementById("titleWeight")
+        .addEventListener("change", renderPoster);
+      document
+        .getElementById("descWeight")
+        .addEventListener("change", renderPoster);
+      document
+        .getElementById("titleSmallCaps")
+        .addEventListener("change", renderPoster);
+      document
+        .getElementById("titleItalic")
+        .addEventListener("change", renderPoster);
+      document
+        .getElementById("tagsSmallCaps")
+        .addEventListener("change", renderPoster);
+
+      document.getElementById("titleSize").addEventListener("input", (e) => {
+        document.getElementById("titleSizeValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document.getElementById("descSize").addEventListener("input", (e) => {
+        document.getElementById("descSizeValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document
+        .getElementById("overlayOpacity")
+        .addEventListener("input", (e) => {
+          document.getElementById("overlayOpacityValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+
+      document.getElementById("borderRadius").addEventListener("input", (e) => {
+        document.getElementById("borderRadiusValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document
+        .getElementById("blurIntensity")
+        .addEventListener("input", (e) => {
+          document.getElementById("blurIntensityValue").textContent =
+            e.target.value;
+          renderPoster();
+        });
+
+      document
+        .getElementById("buttonPadding")
+        .addEventListener("input", (e) => {
+          document.getElementById("buttonPaddingValue").textContent =
+            e.target.value + "px";
+          renderPoster();
+        });
+
+      document
+        .getElementById("buttonBorderRadius")
+        .addEventListener("input", (e) => {
+          document.getElementById("buttonBorderRadiusValue").textContent =
+            e.target.value + "px";
+          renderPoster();
+        });
+
+      document.getElementById("tagsGap").addEventListener("input", (e) => {
+        document.getElementById("tagsGapValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document.getElementById("tagsSize").addEventListener("input", (e) => {
+        document.getElementById("tagsSizeValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document.getElementById("lineHeight").addEventListener("input", (e) => {
+        document.getElementById("lineHeightValue").textContent = e.target.value;
+        renderPoster();
+      });
+
+      document
+        .getElementById("titleLetterSpacing")
+        .addEventListener("input", (e) => {
+          document.getElementById("titleLetterSpacingValue").textContent =
+            e.target.value + "px";
+          renderPoster();
+        });
+
+      // Color pickers sync
+      [
+        "titleColor",
+        "descColor",
+        "tagsColor",
+        "buttonColor1",
+        "buttonColor2",
+        "buttonTextColor",
+        "gradientPrimary",
+        "gradientSecondary",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          document.getElementById(id + "Text").value = e.target.value;
+          renderPoster();
+        });
+        document.getElementById(id + "Text").addEventListener("input", (e) => {
+          document.getElementById(id).value = e.target.value;
+          renderPoster();
+        });
+      });
+
+      // Advanced Controls Event Listeners
+      document
+        .getElementById("titleShadowEnable")
+        .addEventListener("change", (e) => {
+          config.advanced.textShadow.enable = e.target.checked;
+          renderPoster();
+        });
+      document.getElementById("titleShadowX").addEventListener("input", (e) => {
+        config.advanced.textShadow.x = parseInt(e.target.value);
+        document.getElementById("titleShadowXValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+      document.getElementById("titleShadowY").addEventListener("input", (e) => {
+        config.advanced.textShadow.y = parseInt(e.target.value);
+        document.getElementById("titleShadowYValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+      document
+        .getElementById("titleShadowBlur")
+        .addEventListener("input", (e) => {
+          config.advanced.textShadow.blur = parseInt(e.target.value);
+          document.getElementById("titleShadowBlurValue").textContent =
+            e.target.value + "px";
+          renderPoster();
+        });
+      document
+        .getElementById("titleShadowColor")
+        .addEventListener("input", (e) => {
+          config.advanced.textShadow.color = e.target.value;
+          document.getElementById("titleShadowColorText").value =
+            e.target.value;
+          renderPoster();
+        });
+
+      // Image Filters
+      function updateImageFilters() {
+        config.advanced.image.zoom = parseInt(
+          document.getElementById("imageZoom").value,
+        );
+        config.advanced.image.brightness = parseInt(
+          document.getElementById("imageBrightness").value,
+        );
+        config.advanced.image.contrast = parseInt(
+          document.getElementById("imageContrast").value,
+        );
+        config.advanced.image.saturation = parseInt(
+          document.getElementById("imageSaturation").value,
+        );
+        config.advanced.image.blur = parseInt(
+          document.getElementById("imageBlur").value,
+        );
+
+        document.getElementById("imageZoomValue").textContent =
+          config.advanced.image.zoom + "%";
+        document.getElementById("imageBrightnessValue").textContent =
+          config.advanced.image.brightness + "%";
+        document.getElementById("imageContrastValue").textContent =
+          config.advanced.image.contrast + "%";
+        document.getElementById("imageSaturationValue").textContent =
+          config.advanced.image.saturation + "%";
+        document.getElementById("imageBlurValue").textContent =
+          config.advanced.image.blur + "px";
+
+        renderPoster();
+      }
+
+      document
+        .getElementById("imageZoom")
+        .addEventListener("input", updateImageFilters);
+      document
+        .getElementById("imageBrightness")
+        .addEventListener("input", updateImageFilters);
+      document
+        .getElementById("imageContrast")
+        .addEventListener("input", updateImageFilters);
+      document
+        .getElementById("imageSaturation")
+        .addEventListener("input", updateImageFilters);
+      document
+        .getElementById("imageBlur")
+        .addEventListener("input", updateImageFilters);
+
+      // Advanced Effects Event Listeners (Fixed for v5.0)
+      document
+        .getElementById("liquidGlassIntensity")
+        .addEventListener("input", (e) => {
+          config.advanced.effects.liquidIntensity = parseInt(e.target.value);
+          document.getElementById("liquidGlassIntensityValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+      document
+        .getElementById("frostedEffect")
+        .addEventListener("input", (e) => {
+          config.advanced.effects.frosted = parseInt(e.target.value);
+          document.getElementById("frostedEffectValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+      document
+        .getElementById("refractionStrength")
+        .addEventListener("input", (e) => {
+          config.advanced.effects.refraction = parseInt(e.target.value);
+          document.getElementById("refractionStrengthValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+
+      // Aurora Event Listeners
+      let animationFrameId;
+      function startAuroraAnimation() {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        function loop() {
+          if (config.advanced.aurora.enable) {
+            renderPoster();
+            animationFrameId = requestAnimationFrame(loop);
+          }
+        }
+        loop();
+      }
+
+      document
+        .getElementById("auroraEnable")
+        .addEventListener("change", (e) => {
+          config.advanced.aurora.enable = e.target.checked;
+          if (e.target.checked) {
+            startAuroraAnimation();
+          } else {
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            renderPoster();
+          }
+        });
+
+      document.getElementById("auroraSpeed").addEventListener("input", (e) => {
+        const speed = parseInt(e.target.value) / 10;
+        config.advanced.aurora.speed = speed;
+        document.getElementById("auroraSpeedValue").textContent = speed + "x";
+      });
+
+      document
+        .getElementById("auroraIntensity")
+        .addEventListener("input", (e) => {
+          config.advanced.aurora.intensity = parseInt(e.target.value);
+          document.getElementById("auroraIntensityValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+
+      // --- DRAGGING LOGIC (v6.0 Consolidated) ---
+      function getCanvasPosition(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (config.canvas.width / rect.width),
+          y: (clientY - rect.top) * (config.canvas.height / rect.height),
+        };
+      }
+
+      function handleStart(e) {
+        const pos = getCanvasPosition(e);
+
+        // Check if logo is clicked
+        if (logoImage) {
+          const logoCfg = config.advanced.logo;
+          const logoW = logoImage.width * logoCfg.scale;
+          const logoH = logoImage.height * logoCfg.scale;
+
+          if (
+            pos.x >= logoPosition.x &&
+            pos.x <= logoPosition.x + logoW &&
+            pos.y >= logoPosition.y &&
+            pos.y <= logoPosition.y + logoH
+          ) {
+            isDragging = true;
+            dragTarget = "logo";
+            lastMousePos = pos;
+            canvas.style.cursor = "grabbing";
+            return;
+          }
+        }
+
+        if (backgroundImage) {
+          isDragging = true;
+          dragTarget = "background";
+          lastMousePos = pos;
+          canvas.style.cursor = "grabbing";
+        }
+      }
+
+      function handleMove(e) {
+        if (!isDragging) {
+          // Hover cursor logic
+          if (logoImage) {
+            const pos = getCanvasPosition(e);
+            const logoCfg = config.advanced.logo;
+            const logoW = logoImage.width * logoCfg.scale;
+            const logoH = logoImage.height * logoCfg.scale;
+            if (
+              pos.x >= logoPosition.x &&
+              pos.x <= logoPosition.x + logoW &&
+              pos.y >= logoPosition.y &&
+              pos.y <= logoPosition.y + logoH
+            ) {
+              canvas.style.cursor = "grab";
+              return;
+            }
+          }
+          canvas.style.cursor = backgroundImage ? "grab" : "default";
+          return;
+        }
+
+        if (e.cancelable) e.preventDefault();
+        const pos = getCanvasPosition(e);
+        const dx = pos.x - lastMousePos.x;
+        const dy = pos.y - lastMousePos.y;
+
+        if (dragTarget === "logo") {
+          logoPosition.x += dx;
+          logoPosition.y += dy;
+          document.getElementById("logoX").value = Math.round(logoPosition.x);
+          document.getElementById("logoXValue").textContent =
+            Math.round(logoPosition.x) + "px";
+          document.getElementById("logoY").value = Math.round(logoPosition.y);
+          document.getElementById("logoYValue").textContent =
+            Math.round(logoPosition.y) + "px";
+        } else if (dragTarget === "background") {
+          imagePosition.x += dx;
+          imagePosition.y += dy;
+        }
+
+        lastMousePos = pos;
+        renderPoster();
+      }
+
+      function handleEnd() {
+        isDragging = false;
+        dragTarget = null;
+        canvas.style.cursor = backgroundImage || logoImage ? "grab" : "default";
+      }
+
+      canvas.addEventListener("mousedown", handleStart);
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("mouseup", handleEnd);
+
+      canvas.addEventListener("touchstart", handleStart, { passive: false });
+      window.addEventListener("touchmove", handleMove, { passive: false });
+      window.addEventListener("touchend", handleEnd);
+
+      // --- NEW UI EVENT LISTENERS (v6.0) ---
+      document.getElementById("logoScale").addEventListener("input", (e) => {
+        config.advanced.logo.scale = parseInt(e.target.value) / 100;
+        document.getElementById("logoScaleValue").textContent =
+          e.target.value + "%";
+        renderPoster();
+      });
+      document.getElementById("logoOpacity").addEventListener("input", (e) => {
+        config.advanced.logo.opacity = parseInt(e.target.value) / 100;
+        document.getElementById("logoOpacityValue").textContent =
+          e.target.value + "%";
+        renderPoster();
+      });
+      document.getElementById("logoX").addEventListener("input", (e) => {
+        logoPosition.x = parseInt(e.target.value);
+        document.getElementById("logoXValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+      document.getElementById("logoY").addEventListener("input", (e) => {
+        logoPosition.y = parseInt(e.target.value);
+        document.getElementById("logoYValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document.getElementById("titleYOffset").addEventListener("input", (e) => {
+        config.layout.titleYOffset = parseInt(e.target.value);
+        document.getElementById("titleYOffsetValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+      document.getElementById("descYOffset").addEventListener("input", (e) => {
+        config.layout.descYOffset = parseInt(e.target.value);
+        document.getElementById("descYOffsetValue").textContent =
+          e.target.value + "px";
+        renderPoster();
+      });
+
+      document
+        .getElementById("imageSharpness")
+        .addEventListener("input", (e) => {
+          document.getElementById("imageSharpnessValue").textContent =
+            e.target.value + "%";
+          renderPoster();
+        });
+
+      document.getElementById("hdrIntensity").addEventListener("input", (e) => {
+        document.getElementById("hdrIntensityValue").textContent =
+          e.target.value + "%";
+        renderPoster();
+      });
+
+      document.getElementById("lineSpacing").addEventListener("input", (e) => {
+        document.getElementById("lineSpacingValue").textContent =
+          e.target.value;
+        renderPoster();
+      });
+
+      document
+        .getElementById("logoBorderRadius")
+        .addEventListener("input", (e) => {
+          document.getElementById("logoBorderRadiusValue").textContent =
+            e.target.value + "px";
+          renderPoster();
+        });
+
+      document.getElementById("logoRotation").addEventListener("input", (e) => {
+        document.getElementById("logoRotationValue").textContent =
+          e.target.value + "°";
+        renderPoster();
+      });
+
+      document
+        .getElementById("logoShadow")
+        .addEventListener("change", renderPoster);
+
+      function updateAllRangeValues() {
+        document.querySelectorAll('input[type="range"]').forEach((input) => {
+          const span = document.getElementById(input.id + "Value");
+          if (span) {
+            let suffix = "px";
+            if (
+              input.id.includes("Opacity") ||
+              input.id.includes("Intensity") ||
+              input.id.includes("Brightness") ||
+              input.id.includes("Contrast") ||
+              input.id.includes("Saturation") ||
+              input.id.includes("Zoom") ||
+              input.id.includes("Scale")
+            )
+              suffix = "%";
+            if (
+              input.id.includes("lineHeight") ||
+              input.id === "blurIntensity" ||
+              input.id.includes("Speed")
+            )
+              suffix = "";
+            if (input.id.includes("Speed")) suffix = "x";
+            span.textContent = input.value + suffix;
+          }
+        });
+      }
+
+      function updateFontPreview() {
+        const font = document.getElementById("titleFont").value;
+        const preview = document.getElementById("titleFontPreview");
+        preview.style.fontFamily = font;
+      }
+
+      // Initialize
+      loadDefaultData();
+    </script>
+  </body>
+</html>
